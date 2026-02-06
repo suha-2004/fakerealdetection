@@ -1,0 +1,8 @@
+venv_tf/
+__pycache__/
+*.pyc
+.env
+WELFake_Dataset.csv
+fake_news_model.keras
+Fake.csv
+True.csv

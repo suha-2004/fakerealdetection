@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction History | NewsVerifier</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #0b141a;
+            color: #ffffff;
+        }
+
+        /* NAVBAR */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 50px;
+            background: #060b10;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        nav .logo {
+            font-size: 22px;
+            font-weight: 600;
+            color: #00e5ff;
+            text-decoration: none;
+        }
+
+        nav a {
+            color: #ccc;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #00e5ff;
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #aaa;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        /* TABLE */
+        .table-wrapper {
+            background: #141e26;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #0f1a22;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            color: #00e5ff;
+            font-weight: 500;
+        }
+
+        tr {
+            border-bottom: 1px solid #1f2a33;
+        }
+
+        tbody tr:hover {
+            background: #0b141a;
+        }
+
+        td {
+            color: #ddd;
+        }
+
+        /* BADGES */
+        .badge {
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .real {
+            background: rgba(76, 175, 80, 0.15);
+            color: #4caf50;
+        }
+
+        .fake {
+            background: rgba(244, 67, 54, 0.15);
+            color: #f44336;
+        }
+
+        .uncertain {
+            background: rgba(255, 193, 7, 0.15);
+            color: #ffc107;
+        }
+
+        /* EMPTY STATE */
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <a href="/dashboard" class="logo">NewsVerifier</a>
+    <div>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/detect">Detect News</a>
+        <a href="/history">History</a>
+        <a href="/profile">Profile</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<!-- CONTENT -->
+<div class="container">
+    <h2>Prediction History</h2>
+    <p class="subtitle">View all previously analyzed news articles and results</p>
+
+    <div class="table-wrapper">
+        {% if history is defined and history|length > 0 %}
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>News Snippet</th>
+                    <th>Result</th>
+                    <th>Confidence</th>
+                    <th>Date & Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in history %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ item.get('text', 'N/A') }}</td>
+                    <td>
+                        {% set res = item.get('result', '') %}
+                        {% if 'Fake' in res %}
+                            <span class="badge fake">Fake</span>
+                        {% elif 'Real' in res %}
+                            <span class="badge real">Real</span>
+                        {% else %}
+                            <span class="badge uncertain">Uncertain</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ item.get('confidence', 0) }}%</td>
+                    <td>{{ item.get('time', 'N/A') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty">
+            No prediction history available yet.<br>
+            Start by detecting some news articles.
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login | NewsVerifier</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+    --bg-dark: #020617;
+    --bg-glass: rgba(255,255,255,0.06);
+    --border: rgba(255,255,255,0.12);
+
+    --text-main: #ffffff;
+    --text-muted: #94a3b8;
+
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --danger: #ef4444;
+
+    --radius: 14px;
+}
+
+body.light {
+    --bg-dark: #f1f5f9;
+    --bg-glass: rgba(255,255,255,0.9);
+    --border: #e2e8f0;
+
+    --text-main: #020617;
+    --text-muted: #475569;
+}
+
+* { box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+body {
+    margin:0; min-height:100vh;
+    background: var(--bg-dark);
+    color: var(--text-main);
+    display:flex; align-items:center; justify-content:center; padding:20px;
+    padding-top: 80px; /* Increased padding for navigation bar */
+}
+
+body::before {
+    content:""; position:fixed; inset:0;
+    background: linear-gradient(180deg, rgba(2,6,23,0.9), rgba(15,23,42,0.95));
+    z-index:-1;
+}
+body.light::before {
+    background: linear-gradient(135deg, #e0e7ff, #f8fafc);
+}
+
+/* Navigation Bar Styles */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(2, 6, 23, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 16px 40px;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: #ffffff;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+.navbar-brand:hover {
+    transform: translateY(-2px);
+}
+
+.navbar-brand i {
+    color: #3b82f6;
+    margin-right: 12px;
+    font-size: 1.5rem;
+}
+
+.navbar-menu {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.nav-item {
+    position: relative;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 10px 16px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.nav-item::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: #3b82f6;
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+}
+
+.nav-item:hover::before {
+    width: 80%;
+}
+
+.nav-item:hover {
+    color: #ffffff;
+    background: rgba(255,255,255,0.08);
+}
+
+.theme-toggle {
+    position: relative;
+    width: 45px;
+    height: 24px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-left: 15px;
+}
+
+.theme-toggle::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.theme-toggle.active {
+    background: #3b82f6;
+}
+
+.theme-toggle.active::before {
+    transform: translateX(21px);
+}
+
+.login-card {
+    width:100%; max-width:420px;
+    background: var(--bg-glass);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(18px);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+
+.header { text-align:center; margin-bottom:28px; }
+.header h1 { font-size:1.6rem; font-weight:700; margin-bottom:6px; }
+.header p { color: var(--text-muted); font-size:0.9rem; }
+
+.form-group { margin-bottom:18px; }
+label { display:block; font-size:0.85rem; margin-bottom:6px; color: var(--text-muted);}
+input {
+    width:100%; padding:12px; border-radius:10px; border:1px solid var(--border);
+    background:transparent; color:var(--text-main); outline:none;
+}
+input:focus { border-color: var(--primary); }
+
+.btn {
+    width:100%; padding:12px; border-radius:10px; border:none; font-weight:600; cursor:pointer;
+}
+.btn-primary { background: var(--primary); color:#fff; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-secondary { background:#334155; color:#fff; margin-top:10px; }
+
+.error {
+    background: rgba(239,68,68,0.15);
+    border:1px solid rgba(239,68,68,0.3);
+    color: var(--danger);
+    padding:10px;
+    border-radius:8px;
+    font-size:0.85rem;
+    margin-bottom:16px;
+    text-align:center;
+}
+
+.footer { margin-top:22px; text-align:center; font-size:0.8rem; color: var(--text-muted); }
+
+/* Login Modal */
+.login-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: var(--bg-glass);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
+.modal-content h3 {
+    margin-bottom: 16px;
+    color: var(--text-main);
+}
+
+.modal-content p {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.modal-btn {
+    padding: 10px 20px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.modal-btn:hover {
+    background: var(--primary-hover);
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar">
+    <a href="#" class="navbar-brand">
+        <i class="fas fa-shield-alt"></i>
+        NewsVerifier
+    </a>
+    <div class="navbar-menu">
+        <a href="#" class="nav-item" onclick="showLoginModal('Dashboard')">Dashboard</a>
+        <a href="#" class="nav-item" onclick="showLoginModal('Detect News')">Detect News</a>
+        <a href="#" class="nav-item" onclick="showLoginModal('History')">History</a>
+        <a href="#" class="nav-item" onclick="showLoginModal('Profile')">Profile</a>
+        <a href="#" class="nav-item" onclick="showLoginModal('Log Out')">Log Out</a>
+        <div class="theme-toggle" id="themeToggle" onclick="toggleTheme()"></div>
+    </div>
+</nav>
+
+<div class="login-card">
+
+    <div class="header">
+        <h1>Secure Login</h1>
+        <p>Access your news verification dashboard</p>
+    </div>
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" name="username" required>
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" required>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Sign In</button>
+        <button class="btn btn-secondary" name="signup" value="1">Create New Account</button>
+    </form>
+
+    <div class="footer">
+        Professional • Secure • Reliable
+    </div>
+
+</div>
+
+<!-- Login Modal -->
+<div class="login-modal" id="loginModal">
+    <div class="modal-content">
+        <h3>Login Required</h3>
+        <p id="modalMessage">You need to login first to access this feature.</p>
+        <button class="modal-btn" onclick="closeModal()">Got it</button>
+    </div>
+</div>
+
+<script>
+function toggleTheme() {
+    document.body.classList.toggle("light");
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.classList.toggle('active');
+}
+
+function showLoginModal(feature) {
+    const modal = document.getElementById('loginModal');
+    const message = document.getElementById('modalMessage');
+    message.textContent = `You need to login first to access ${feature}.`;
+    modal.style.display = 'flex';
+}
+
+function closeModal() {
+    document.getElementById('loginModal').style.display = 'none';
+}
+
+// Close modal when clicking outside
+window.onclick = function(event) {
+    const modal = document.getElementById('loginModal');
+    if (event.target === modal) {
+        modal.style.display = 'none';
+    }
+}
+
+// Add navbar scroll effect
+window.addEventListener('scroll', function() {
+    const navbar = document.querySelector('.navbar');
+    if (window.scrollY > 10) {
+        navbar.style.background = 'rgba(2, 6, 23, 0.95)';
+        navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.25)';
+    } else {
+        navbar.style.background = 'rgba(2, 6, 23, 0.85)';
+        navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.15)';
+    }
+});
+</script>
+
+</body>
+</html>

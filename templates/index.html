@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NewsVerifier | Verify News Instantly</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+* { box-sizing:border-box; font-family:'Poppins',sans-serif; margin:0; padding:0; }
+body {
+    background:linear-gradient(135deg, #1e1e2f, #2c3e50);
+    color:#fff;
+    transition: background 0.4s, color 0.4s;
+}
+
+/* ================= NAVBAR ================= */
+nav {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+    background:rgba(0,0,0,0.35);
+    backdrop-filter:blur(8px);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+.logo { font-size:26px; font-weight:700; color:#00bcd4; text-decoration:none; }
+.nav-right { display:flex; align-items:center; gap:25px; }
+nav a { color:#fff; text-decoration:none; font-size:15px; }
+nav a:hover { color:#00bcd4; }
+.theme-toggle { cursor:pointer; font-size:18px; }
+
+/* ================= HERO ================= */
+.hero {
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+    background:
+        linear-gradient(180deg, rgba(0,0,0,0.4), rgba(0,0,0,0.8)),
+        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e')
+        center/cover no-repeat;
+}
+.hero-content { max-width:720px; animation:fadeInUp 1s ease; }
+.hero h1 { font-size:52px; margin-bottom:20px; }
+.hero h1 span { color:#00bcd4; }
+.hero p { font-size:18px; color:#dcdcdc; margin-bottom:35px; line-height:1.6; }
+
+.hero-buttons a {
+    padding:15px 36px;
+    border-radius:30px;
+    text-decoration:none;
+    font-size:16px;
+    margin:10px;
+    display:inline-block;
+    transition:0.3s;
+}
+.btn-primary {
+    background:linear-gradient(135deg,#00bcd4,#008ba3);
+    color:#fff;
+}
+.btn-primary:hover { transform:scale(1.05); }
+
+.btn-secondary {
+    border:2px solid #00bcd4;
+    color:#00bcd4;
+}
+.btn-secondary:hover {
+    background:#00bcd4;
+    color:#fff;
+}
+
+@keyframes fadeInUp {
+    from { opacity:0; transform:translateY(40px); }
+    to { opacity:1; transform:translateY(0); }
+}
+
+/* ================= FEATURES ================= */
+.features {
+    padding:80px 40px;
+    text-align:center;
+    background:linear-gradient(to bottom, transparent, #1a1f2e);
+}
+.features h2 { font-size:36px; margin-bottom:50px; }
+
+.feature-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:40px;
+    max-width:1200px;
+    margin:auto;
+}
+.feature-card {
+    background:rgba(44,62,80,0.85);
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.5);
+    transition:0.3s;
+}
+.feature-card:hover { transform:translateY(-8px); }
+.feature-card i { font-size:40px; color:#00bcd4; margin-bottom:20px; }
+.feature-card h3 { margin-bottom:12px; font-size:22px; }
+.feature-card p { color:#cccccc; font-size:15px; }
+
+/* BACK BUTTON */
+.back-btn {
+    margin-top:60px;
+    display:inline-block;
+    padding:15px 36px;
+    border-radius:30px;
+    background:linear-gradient(135deg,#00bcd4,#008ba3);
+    color:#fff;
+    text-decoration:none;
+    font-size:16px;
+    transition:0.3s;
+}
+.back-btn:hover { transform:scale(1.05); }
+
+/* FOOTER */
+footer {
+    text-align:center;
+    padding:25px;
+    font-size:14px;
+    background:#111820;
+    color:#aaaaaa;
+}
+
+/* ================= LIGHT MODE ================= */
+body.light-mode {
+    background:#f5f7fa;
+    color:#1e293b;
+}
+
+body.light-mode nav {
+    background:rgba(255,255,255,0.95);
+}
+
+body.light-mode nav a {
+    color:#1e293b;
+}
+
+body.light-mode .logo {
+    color:#0ea5b7;
+}
+
+body.light-mode .hero {
+    background:
+        linear-gradient(180deg, rgba(255,255,255,0.85), rgba(245,247,250,0.95)),
+        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e')
+        center/cover no-repeat;
+}
+
+body.light-mode .hero p {
+    color:#475569;
+}
+
+body.light-mode .features {
+    background:linear-gradient(to bottom, #f5f7fa, #e5e7eb);
+}
+
+body.light-mode .feature-card {
+    background:#ffffff;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+body.light-mode .feature-card p {
+    color:#475569;
+}
+
+body.light-mode footer {
+    background:#e5e7eb;
+    color:#334155;
+}
+
+/* RESPONSIVE */
+@media (max-width:1024px) {
+    .feature-grid { grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:768px) {
+    nav { padding:15px 30px; }
+    .hero h1 { font-size:42px; }
+    .feature-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <a href="/" class="logo">NewsVerifier</a>
+    <div class="nav-right">
+        <a href="/login">Login</a>
+        <i class="fas fa-sun theme-toggle" id="themeToggle"></i>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+    <div class="hero-content">
+        <h1>Verify <span>News</span> Instantly</h1>
+        <p>Check the credibility of news articles quickly, securely, and accurately.</p>
+
+        <div class="hero-buttons">
+            <a href="/login" class="btn-primary">Get Started</a>
+            <a href="javascript:void(0)" class="btn-secondary" onclick="scrollToFeatures()">Learn More</a>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+    <h2>Why Choose NewsVerifier?</h2>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <i class="fas fa-bolt"></i>
+            <h3>Fast Verification</h3>
+            <p>Instant analysis of news articles using intelligent models.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fas fa-desktop"></i>
+            <h3>User Friendly</h3>
+            <p>Clean and intuitive interface for effortless verification.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fas fa-lock"></i>
+            <h3>Secure & Private</h3>
+            <p>Your data stays confidential and protected.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fas fa-chart-line"></i>
+            <h3>Detailed Analysis</h3>
+            <p>Confidence scores, sentiment, bias, and clarity insights.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fas fa-history"></i>
+            <h3>Verification History</h3>
+            <p>Access previously verified articles anytime.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fas fa-shield-alt"></i>
+            <h3>Trusted Sources</h3>
+            <p>Cross-checking with reliable and credible sources.</p>
+        </div>
+    </div>
+
+    <!-- BACK TO HERO (NOT LOGIN) -->
+    <a href="javascript:void(0)" class="back-btn" onclick="scrollToHero()">Back to Get Started</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 NewsVerifier | Accurate News Verification Platform
+</footer>
+
+<script>
+/* Smooth scroll */
+function scrollToFeatures() {
+    document.getElementById("features").scrollIntoView({ behavior: "smooth" });
+}
+
+function scrollToHero() {
+    document.getElementById("hero").scrollIntoView({ behavior: "smooth" });
+}
+
+/* Theme toggle */
+const toggle = document.getElementById("themeToggle");
+toggle.addEventListener("click", () => {
+    document.body.classList.toggle("light-mode");
+    toggle.classList.toggle("fa-moon");
+    toggle.classList.toggle("fa-sun");
+});
+</script>
+
+</body>
+</html>
